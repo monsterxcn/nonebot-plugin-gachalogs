@@ -72,7 +72,10 @@ def getLogsAnalysis(gachaLogs: Dict) -> Dict:
                                 else "null",
                             )
                         )
-                    dropSimple["up"] = item["name"] in belongTo[0]["UpOrangeList"]
+                        # 卡池数据缺失或异常时跳过 UP 判断，避免 IndexError 拖垮整张成就图
+                        dropSimple["up"] = False
+                    else:
+                        dropSimple["up"] = item["name"] in belongTo[0]["UpOrangeList"]
                 analysis["five"].append(
                     {**dropSimple, "time": item["time"].split()[0]}
                 )  # 五星物品统计
